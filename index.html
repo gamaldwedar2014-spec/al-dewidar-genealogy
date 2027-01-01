@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Al-Dewidar Family Genealogy | أنساب آل دويدار في مصر والعالم</title>
-<meta name="description" content="Official portal for Al-Dewidar Family Genealogy in Egypt and around the world.">
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root { --primary: #0b132b; --sec: #1c2541; --gold: #fca311; --bg: #f8f9fa; --text: #1e293b; --muted: #64748b; }
@@ -16,17 +15,20 @@ header { background: var(--primary); color: #fff; position: sticky; top: 0; z-in
 .logo span { color: var(--gold); }
 nav { display: flex; gap: 0.8rem; align-items: center; }
 nav a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; }
-.btn { background: var(--gold); color: var(--primary); border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn { background: var(--gold); color: var(--primary); border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: inline-block; }
 .btn-out { background: transparent; color: #fff; border: 1.5px solid var(--gold); }
+.btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
+.btn-del { background: #ef4444; color: #fff; }
 .g-btn { background: #fff; color: #1f2937; border: 1px solid #cbd5e1; width: 100%; padding: 0.7rem; border-radius: 8px; font-weight: 700; cursor: pointer; margin-bottom: 1rem; }
-.hero { background: linear-gradient(135deg, var(--primary), var(--sec)); color: #fff; text-align: center; padding: 4rem 1.2rem; border-bottom: 4px solid var(--gold); }
+.hero { background: linear-gradient(135deg, var(--primary), var(--sec)); color: #fff; text-align: center; padding: 3.8rem 1.2rem; border-bottom: 4px solid var(--gold); }
 .hero h1 { font-family: 'Cinzel', serif; font-size: 1.85rem; margin-bottom: 0.8rem; }
 .hero h1 span { color: var(--gold); }
 .hero p { max-width: 620px; margin: 0 auto 1.6rem; color: #cbd5e1; font-size: 0.95rem; }
-.container { max-width: 1100px; margin: 2.5rem auto; padding: 0 1rem; }
+.container { max-width: 1100px; margin: 2.2rem auto; padding: 0 1rem; }
 .title { font-family: 'Cinzel', serif; font-size: 1.45rem; color: var(--primary); margin-bottom: 0.3rem; }
 .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.4rem; }
-.box { background: #fff; border-radius: 12px; padding: 1.6rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-top: 4px solid var(--gold); margin-bottom: 2.5rem; }
+.box { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-top: 4px solid var(--gold); margin-bottom: 2rem; }
+.admin-box { background: #fffbeb; border: 2px solid var(--gold); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
 .pill { background: #fef3c7; color: #92400e; padding: 0.25rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 0.8rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
 .card { background: #fff; padding: 1.4rem; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); border-top: 3px solid var(--primary); }
@@ -48,17 +50,39 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     <nav>
       <a href="#directory">Directory</a>
       <a href="#services">Services</a>
-      <a href="#archive">Archive</a>
       <button id="loginBtn" class="btn" onclick="openM('authModal')">Login / Get Badge</button>
       <button id="logoutBtn" class="btn btn-out" style="display:none;" onclick="doLogout()">Logout</button>
     </nav>
   </div>
 </header>
+
 <section class="hero">
   <h1>Al-Dewidar Family Genealogy <span>in Egypt &amp; The World</span></h1>
   <p>Preserving the heritage, historical roots, and global branches of the Al-Dewidar family. Connect with verified relatives securely.</p>
   <a href="#directory" class="btn">🏅 Verified Family Directory</a>
 </section>
+
+<section class="container" id="adminPanel" style="display:none;">
+  <div class="admin-box">
+    <span class="pill">👑 Admin Control Panel • Gamal Dewidar</span>
+    <h2 class="title">Manage Badges &amp; Add Relatives</h2>
+    <p class="sub">Add new family phone numbers directly or approve badge requests below.</p>
+    
+    <div style="background:#fff; padding:1rem; border-radius:8px; margin-bottom:1.5rem; border:1px solid #e2e8f0;">
+      <h4 style="margin-bottom:0.7rem;">➕ Add New Relative Directly</h4>
+      <div class="grid" style="gap:0.6rem;">
+        <input type="text" id="newMName" placeholder="Full Name (e.g. Mohamed Ali Dewidar)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
+        <input type="text" id="newMBranch" placeholder="Branch / City (e.g. Qalyubia)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
+        <input type="text" id="newMPhone" placeholder="Phone (e.g. +2010xxxxxxxx)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
+      </div>
+      <button class="btn" style="margin-top:0.8rem;" onclick="adminAddMember()">Save &amp; Grant Badge 🏅</button>
+    </div>
+
+    <h4 style="margin-bottom:0.7rem;">📋 All Registered Members &amp; Badge Requests</h4>
+    <div class="grid" id="adminMembersList"></div>
+  </div>
+</section>
+
 <section class="container" id="directory">
   <div class="box">
     <span class="pill">🔒 Privacy Protected • Verified Badge Required</span>
@@ -77,9 +101,9 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     </div>
   </div>
 </section>
+
 <section class="container" id="services">
   <h2 class="title">Virtual Genealogy Services</h2>
-  <p class="sub">Digital assistance to trace and document Al-Dewidar family branches.</p>
   <div class="grid">
     <div class="card">
       <h3>1. Virtual Lineage Lookup</h3>
@@ -93,32 +117,18 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     </div>
   </div>
 </section>
-<section class="container" id="archive">
-  <h2 class="title">Historical Archive</h2>
-  <p class="sub">Documented origins of Al-Dewidar in Egypt and worldwide.</p>
-  <div class="grid">
-    <div class="card">
-      <span class="pill">Egypt Roots</span>
-      <h3>Origins of Al-Dewidar Family</h3>
-      <p style="color:var(--muted); font-size:0.88rem; margin-top:0.5rem;">Deep historical roots across Lower and Upper Egypt preserved through generations.</p>
-    </div>
-    <div class="card">
-      <span class="pill">Global Presence</span>
-      <h3>Al-Dewidar Worldwide</h3>
-      <p style="color:var(--muted); font-size:0.88rem; margin-top:0.5rem;">Uniting family branches across Egypt, the Arab world, Europe, and North America.</p>
-    </div>
-  </div>
-</section>
+
 <footer>
   <p>© 2027 <span style="color:var(--gold);">Al-Dewidar Family Genealogy in Egypt &amp; The World</span> | Managed by <strong>Gamal Dewidar</strong></p>
 </footer>
+
 <div id="authModal" class="modal">
   <div class="m-content">
     <button class="close" onclick="closeM('authModal')">✕</button>
     <h3 style="margin-bottom:0.8rem;">Family Member Portal</h3>
     <button class="g-btn" onclick="googleLogin()">G Continue with Google</button>
     <hr style="margin-bottom:0.8rem; border:0; border-top:1px solid #e2e8f0;">
-    <div class="fg"><label>Full Name (4 Names - For New Registration)</label><input type="text" id="rName" placeholder="e.g. Ahmed Mohamed Ali Dewidar"></div>
+    <div class="fg"><label>Full Name (4 Names)</label><input type="text" id="rName" placeholder="e.g. Ahmed Mohamed Ali Dewidar"></div>
     <div class="fg"><label>Branch / Governorate / Country</label><input type="text" id="rBranch" placeholder="e.g. Qalyubia - Egypt"></div>
     <div class="fg"><label>Phone Number (WhatsApp)</label><input type="text" id="rPhone" placeholder="e.g. +2010xxxxxxxx"></div>
     <div class="fg"><label>Email</label><input type="email" id="aEmail" placeholder="name@example.com"></div>
@@ -129,6 +139,7 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     </div>
   </div>
 </div>
+
 <div id="profModal" class="modal">
   <div class="m-content">
     <h3 style="margin-bottom:0.5rem;">Complete Family Verification</h3>
@@ -139,6 +150,7 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     <button class="btn" style="width:100%;" onclick="saveGProf()">Submit for Badge Review</button>
   </div>
 </div>
+
 <div id="srvModal" class="modal">
   <div class="m-content">
     <button class="close" onclick="closeM('srvModal')">✕</button>
@@ -153,7 +165,7 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
 <script type="module">
 import { initializeApp } from "https://gstatic.com";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-import { getFirestore, doc, setDoc, getDoc, collection, getDocs } from "https://gstatic.com";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs } from "https://gstatic.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC5K0dH6W4xTCqPAc9LFBiqe9cUBndbNUU",
@@ -164,6 +176,7 @@ const firebaseConfig = {
   appId: "1:140628904726:web:f591f805b26cb374b21e37"
 };
 
+const ADMIN_EMAIL = "gamaldwedar2014@gmail.com";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -174,14 +187,27 @@ onAuthStateChanged(auth, async (user) => {
   curUser = user;
   const gBox = document.getElementById('guestBox');
   const vBox = document.getElementById('verifiedBox');
+  const adminPanel = document.getElementById('adminPanel');
+
   if (user) {
     document.getElementById('loginBtn').style.display = 'none';
     document.getElementById('logoutBtn').style.display = 'inline-block';
+    const isAdmin = user.email === ADMIN_EMAIL;
+
+    if (isAdmin) {
+      adminPanel.style.display = 'block';
+      gBox.style.display = 'none';
+      vBox.style.display = 'block';
+      loadAllData(true);
+      return;
+    }
+
+    adminPanel.style.display = 'none';
     const snap = await getDoc(doc(db, "members", user.uid));
     if (!snap.exists()) { openM('profModal'); return; }
     if (snap.data().isVerified === true) {
       gBox.style.display = 'none'; vBox.style.display = 'block';
-      loadMembers();
+      loadAllData(false);
     } else {
       vBox.style.display = 'none'; gBox.style.display = 'block';
       gBox.innerHTML = `<p style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:1rem; border-radius:8px;">⏳ <strong>Pending Review:</strong> Welcome <strong>${snap.data().name}</strong>. Admin (Gamal Dewidar) will review your request to grant your <strong>Verified Badge 🏅</strong>.</p>`;
@@ -189,9 +215,60 @@ onAuthStateChanged(auth, async (user) => {
   } else {
     document.getElementById('loginBtn').style.display = 'inline-block';
     document.getElementById('logoutBtn').style.display = 'none';
+    adminPanel.style.display = 'none';
     vBox.style.display = 'none'; gBox.style.display = 'block';
   }
 });
+
+async function loadAllData(isAdmin) {
+  const qs = await getDocs(collection(db, "members"));
+  allM = [];
+  const adminList = document.getElementById('adminMembersList');
+  if (isAdmin) adminList.innerHTML = '';
+
+  qs.forEach(d => {
+    const data = d.data();
+    if (data.isVerified === true) allM.push(data);
+    if (isAdmin) {
+      adminList.innerHTML += `
+        <div class="m-card" style="border-left:4px solid ${data.isVerified ? '#10b981' : '#f59e0b'};">
+          <h4>${data.name} ${data.isVerified ? '🏅' : '⏳'}</h4>
+          <p style="font-size:0.82rem; color:var(--muted);">📍 ${data.branch} | 📞 ${data.phone}</p>
+          <div style="margin-top:0.6rem; display:flex; gap:0.4rem;">
+            ${!data.isVerified ? `<button class="btn btn-sm" onclick="toggleBadge('${d.id}', true)">Grant Badge 🏅</button>` : `<button class="btn btn-sm btn-out" style="color:var(--primary);" onclick="toggleBadge('${d.id}', false)">Revoke</button>`}
+            <button class="btn btn-sm btn-del" onclick="delMember('${d.id}')">Delete</button>
+          </div>
+        </div>
+      `;
+    }
+  });
+  drawM(allM);
+}
+
+window.adminAddMember = async () => {
+  const name = document.getElementById('newMName').value.trim();
+  const branch = document.getElementById('newMBranch').value.trim();
+  const phone = document.getElementById('newMPhone').value.trim();
+  if (!name || !branch || !phone) return alert("Please enter Name, Branch, and Phone");
+  const id = "manual_" + Date.now();
+  await setDoc(doc(db, "members", id), { name, branch, phone, isVerified: true });
+  document.getElementById('newMName').value = '';
+  document.getElementById('newMBranch').value = '';
+  document.getElementById('newMPhone').value = '';
+  loadAllData(true);
+};
+
+window.toggleBadge = async (id, status) => {
+  await updateDoc(doc(db, "members", id), { isVerified: status });
+  loadAllData(true);
+};
+
+window.delMember = async (id) => {
+  if (confirm("Delete this member?")) {
+    await deleteDoc(doc(db, "members", id));
+    loadAllData(true);
+  }
+};
 
 window.googleLogin = async () => {
   try { await signInWithPopup(auth, provider); closeM('authModal'); }
@@ -200,9 +277,7 @@ window.googleLogin = async () => {
 
 window.saveGProf = async () => {
   if (!curUser) return;
-  const name = document.getElementById('gName').value.trim();
-  const branch = document.getElementById('gBranch').value.trim();
-  const phone = document.getElementById('gPhone').value.trim();
+  const name = document.getElementById('gName').value.trim(), branch = document.getElementById('gBranch').value.trim(), phone = document.getElementById('gPhone').value.trim();
   if (!name || !branch || !phone) return alert("Fill all fields");
   await setDoc(doc(db, "members", curUser.uid), { name, branch, phone, email: curUser.email, isVerified: false });
   closeM('profModal'); location.reload();
@@ -224,13 +299,6 @@ window.emailLogin = async () => {
 };
 
 window.doLogout = () => signOut(auth);
-
-async function loadMembers() {
-  const qs = await getDocs(collection(db, "members"));
-  allM = [];
-  qs.forEach(d => { if (d.data().isVerified === true) allM.push(d.data()); });
-  drawM(allM);
-}
 
 function drawM(list) {
   const g = document.getElementById('mGrid'); g.innerHTML = '';
