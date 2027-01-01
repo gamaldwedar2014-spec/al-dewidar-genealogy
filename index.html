@@ -50,8 +50,8 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     <nav>
       <a href="#directory">Directory</a>
       <a href="#services">Services</a>
-      <button id="loginBtn" class="btn" onclick="openM('authModal')">Login / Get Badge</button>
-      <button id="logoutBtn" class="btn btn-out" style="display:none;" onclick="doLogout()">Logout</button>
+      <button id="loginBtn" class="btn">Login / Get Badge</button>
+      <button id="logoutBtn" class="btn btn-out" style="display:none;">Logout</button>
     </nav>
   </div>
 </header>
@@ -67,17 +67,15 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     <span class="pill">👑 Admin Control Panel • Gamal Dewidar</span>
     <h2 class="title">Manage Badges &amp; Add Relatives</h2>
     <p class="sub">Add new family phone numbers directly or approve badge requests below.</p>
-    
     <div style="background:#fff; padding:1rem; border-radius:8px; margin-bottom:1.5rem; border:1px solid #e2e8f0;">
       <h4 style="margin-bottom:0.7rem;">➕ Add New Relative Directly</h4>
       <div class="grid" style="gap:0.6rem;">
-        <input type="text" id="newMName" placeholder="Full Name (e.g. Mohamed Ali Dewidar)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
-        <input type="text" id="newMBranch" placeholder="Branch / City (e.g. Qalyubia)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
-        <input type="text" id="newMPhone" placeholder="Phone (e.g. +2010xxxxxxxx)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
+        <input type="text" id="newMName" placeholder="Full Name" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
+        <input type="text" id="newMBranch" placeholder="Branch / City" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
+        <input type="text" id="newMPhone" placeholder="Phone (+20...)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
       </div>
-      <button class="btn" style="margin-top:0.8rem;" onclick="adminAddMember()">Save &amp; Grant Badge 🏅</button>
+      <button id="addRelBtn" class="btn" style="margin-top:0.8rem;">Save &amp; Grant Badge 🏅</button>
     </div>
-
     <h4 style="margin-bottom:0.7rem;">📋 All Registered Members &amp; Badge Requests</h4>
     <div class="grid" id="adminMembersList"></div>
   </div>
@@ -92,28 +90,27 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
       <p style="background:#f1f5f9; padding:0.9rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem;">
         <strong>Status:</strong> Guest Mode. Sign in with Google or Email to request your free <strong>Verified Family Badge 🏅</strong>.
       </p>
-      <button class="btn" onclick="openM('authModal')">Request Free Family Badge / Login</button>
+      <button id="guestLoginBtn" class="btn">Request Free Family Badge / Login</button>
     </div>
     <div id="verifiedBox" style="display:none;">
       <p style="color:#10b981; font-weight:700; margin-bottom:0.8rem;">🏅 Verified Badge Active — Full Access Granted</p>
-      <input type="text" id="mSearch" class="search" placeholder="Search by name or city..." onkeyup="filterM()">
+      <input type="text" id="mSearch" class="search" placeholder="Search by name or city...">
       <div class="grid" id="mGrid"></div>
     </div>
   </div>
 </section>
-
 <section class="container" id="services">
   <h2 class="title">Virtual Genealogy Services</h2>
   <div class="grid">
     <div class="card">
       <h3>1. Virtual Lineage Lookup</h3>
       <p style="color:var(--muted); font-size:0.88rem; margin:0.5rem 0 1rem;">Connect your grandfather's lineage to the main Al-Dewidar family tree.</p>
-      <button class="btn" style="width:100%;" onclick="openSrv('Virtual Lineage Lookup')">Request Search</button>
+      <button class="btn srv-btn" data-srv="Virtual Lineage Lookup" style="width:100%;">Request Search</button>
     </div>
     <div class="card">
       <h3>2. Family Tree Registration</h3>
       <p style="color:var(--muted); font-size:0.88rem; margin:0.5rem 0 1rem;">Submit your branch details to be added to the global digital archive.</p>
-      <button class="btn" style="width:100%;" onclick="openSrv('Family Tree Registration')">Register Branch</button>
+      <button class="btn srv-btn" data-srv="Family Tree Registration" style="width:100%;">Register Branch</button>
     </div>
   </div>
 </section>
@@ -124,9 +121,9 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
 
 <div id="authModal" class="modal">
   <div class="m-content">
-    <button class="close" onclick="closeM('authModal')">✕</button>
+    <button class="close" data-close="authModal">✕</button>
     <h3 style="margin-bottom:0.8rem;">Family Member Portal</h3>
-    <button class="g-btn" onclick="googleLogin()">G Continue with Google</button>
+    <button id="gLoginBtn" class="g-btn">G Continue with Google</button>
     <hr style="margin-bottom:0.8rem; border:0; border-top:1px solid #e2e8f0;">
     <div class="fg"><label>Full Name (4 Names)</label><input type="text" id="rName" placeholder="e.g. Ahmed Mohamed Ali Dewidar"></div>
     <div class="fg"><label>Branch / Governorate / Country</label><input type="text" id="rBranch" placeholder="e.g. Qalyubia - Egypt"></div>
@@ -134,8 +131,8 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     <div class="fg"><label>Email</label><input type="email" id="aEmail" placeholder="name@example.com"></div>
     <div class="fg"><label>Password (6+ chars)</label><input type="password" id="aPass" placeholder="••••••"></div>
     <div style="display:flex; gap:0.5rem;">
-      <button class="btn" style="flex:1;" onclick="emailReg()">Register</button>
-      <button class="btn btn-out" style="flex:1; color:var(--primary);" onclick="emailLogin()">Login</button>
+      <button id="eRegBtn" class="btn" style="flex:1;">Register</button>
+      <button id="eLogBtn" class="btn btn-out" style="flex:1; color:var(--primary);">Login</button>
     </div>
   </div>
 </div>
@@ -147,20 +144,31 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     <div class="fg"><label>Full Name (4 Names)</label><input type="text" id="gName"></div>
     <div class="fg"><label>Branch / City / Country</label><input type="text" id="gBranch"></div>
     <div class="fg"><label>Phone Number</label><input type="text" id="gPhone"></div>
-    <button class="btn" style="width:100%;" onclick="saveGProf()">Submit for Badge Review</button>
+    <button id="saveGBtn" class="btn" style="width:100%;">Submit for Badge Review</button>
   </div>
 </div>
 
 <div id="srvModal" class="modal">
   <div class="m-content">
-    <button class="close" onclick="closeM('srvModal')">✕</button>
+    <button class="close" data-close="srvModal">✕</button>
     <h3 id="srvTitle" style="margin-bottom:0.8rem;">Request Service</h3>
     <div class="fg"><label>Full Name</label><input type="text" id="sName"></div>
     <div class="fg"><label>City &amp; Country</label><input type="text" id="sLoc"></div>
     <div class="fg"><label>Details</label><textarea id="sDet" rows="3"></textarea></div>
-    <button class="btn" style="width:100%;" onclick="sendSrv()">Submit</button>
+    <button id="sendSrvBtn" class="btn" style="width:100%;">Submit</button>
   </div>
 </div>
+
+<script>
+  document.getElementById('loginBtn').onclick = () => document.getElementById('authModal').style.display = 'flex';
+  document.getElementById('guestLoginBtn').onclick = () => document.getElementById('authModal').style.display = 'flex';
+  document.querySelectorAll('.close').forEach(b => b.onclick = () => document.getElementById(b.dataset.close).style.display = 'none');
+  document.querySelectorAll('.srv-btn').forEach(b => b.onclick = () => {
+    document.getElementById('srvTitle').innerText = b.dataset.srv;
+    document.getElementById('srvModal').style.display = 'flex';
+  });
+  document.getElementById('sendSrvBtn').onclick = () => { alert("Request submitted!"); document.getElementById('srvModal').style.display = 'none'; };
+</script>
 
 <script type="module">
 import { initializeApp } from "https://gstatic.com";
@@ -174,148 +182,141 @@ const firebaseConfig = {
   storageBucket: "al-dewidar-family.firebasestorage.app",
   messagingSenderId: "140628904726",
   appId: "1:140628904726:web:f591f805b26cb374b21e37"
-};
+}
 
-const ADMIN_EMAIL = "gamaldwedar2014@gmail.com";
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const provider = new GoogleAuthProvider();
-let curUser = null, allM = [];
+  const ADMIN_EMAIL = "gamaldwedar2014@gmail.com";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  let curUser = null, allM = [];
 
-onAuthStateChanged(auth, async (user) => {
-  curUser = user;
-  const gBox = document.getElementById('guestBox');
-  const vBox = document.getElementById('verifiedBox');
-  const adminPanel = document.getElementById('adminPanel');
+  onAuthStateChanged(auth, async (user) => {
+    curUser = user;
+    const gBox = document.getElementById('guestBox');
+    const vBox = document.getElementById('verifiedBox');
+    const adminPanel = document.getElementById('adminPanel');
 
-  if (user) {
-    document.getElementById('loginBtn').style.display = 'none';
-    document.getElementById('logoutBtn').style.display = 'inline-block';
-    const isAdmin = user.email === ADMIN_EMAIL;
+    if (user) {
+      document.getElementById('loginBtn').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'inline-block';
+      const isAdmin = user.email === ADMIN_EMAIL;
 
-    if (isAdmin) {
-      adminPanel.style.display = 'block';
-      gBox.style.display = 'none';
-      vBox.style.display = 'block';
-      loadAllData(true);
-      return;
-    }
+      if (isAdmin) {
+        adminPanel.style.display = 'block';
+        gBox.style.display = 'none';
+        vBox.style.display = 'block';
+        loadAllData(true);
+        return;
+      }
 
-    adminPanel.style.display = 'none';
-    const snap = await getDoc(doc(db, "members", user.uid));
-    if (!snap.exists()) { openM('profModal'); return; }
-    if (snap.data().isVerified === true) {
-      gBox.style.display = 'none'; vBox.style.display = 'block';
-      loadAllData(false);
+      adminPanel.style.display = 'none';
+      const snap = await getDoc(doc(db, "members", user.uid));
+      if (!snap.exists()) { document.getElementById('profModal').style.display = 'flex'; return; }
+      if (snap.data().isVerified === true) {
+        gBox.style.display = 'none'; vBox.style.display = 'block';
+        loadAllData(false);
+      } else {
+        vBox.style.display = 'none'; gBox.style.display = 'block';
+        gBox.innerHTML = `<p style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:1rem; border-radius:8px;">⏳ <strong>Pending Review:</strong> Welcome <strong>${snap.data().name}</strong>. Admin (Gamal Dewidar) will review your request to grant your <strong>Verified Badge 🏅</strong>.</p>`;
+      }
     } else {
+      document.getElementById('loginBtn').style.display = 'inline-block';
+      document.getElementById('logoutBtn').style.display = 'none';
+      adminPanel.style.display = 'none';
       vBox.style.display = 'none'; gBox.style.display = 'block';
-      gBox.innerHTML = `<p style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:1rem; border-radius:8px;">⏳ <strong>Pending Review:</strong> Welcome <strong>${snap.data().name}</strong>. Admin (Gamal Dewidar) will review your request to grant your <strong>Verified Badge 🏅</strong>.</p>`;
-    }
-  } else {
-    document.getElementById('loginBtn').style.display = 'inline-block';
-    document.getElementById('logoutBtn').style.display = 'none';
-    adminPanel.style.display = 'none';
-    vBox.style.display = 'none'; gBox.style.display = 'block';
-  }
-});
-
-async function loadAllData(isAdmin) {
-  const qs = await getDocs(collection(db, "members"));
-  allM = [];
-  const adminList = document.getElementById('adminMembersList');
-  if (isAdmin) adminList.innerHTML = '';
-
-  qs.forEach(d => {
-    const data = d.data();
-    if (data.isVerified === true) allM.push(data);
-    if (isAdmin) {
-      adminList.innerHTML += `
-        <div class="m-card" style="border-left:4px solid ${data.isVerified ? '#10b981' : '#f59e0b'};">
-          <h4>${data.name} ${data.isVerified ? '🏅' : '⏳'}</h4>
-          <p style="font-size:0.82rem; color:var(--muted);">📍 ${data.branch} | 📞 ${data.phone}</p>
-          <div style="margin-top:0.6rem; display:flex; gap:0.4rem;">
-            ${!data.isVerified ? `<button class="btn btn-sm" onclick="toggleBadge('${d.id}', true)">Grant Badge 🏅</button>` : `<button class="btn btn-sm btn-out" style="color:var(--primary);" onclick="toggleBadge('${d.id}', false)">Revoke</button>`}
-            <button class="btn btn-sm btn-del" onclick="delMember('${d.id}')">Delete</button>
-          </div>
-        </div>
-      `;
     }
   });
-  drawM(allM);
-}
 
-window.adminAddMember = async () => {
-  const name = document.getElementById('newMName').value.trim();
-  const branch = document.getElementById('newMBranch').value.trim();
-  const phone = document.getElementById('newMPhone').value.trim();
-  if (!name || !branch || !phone) return alert("Please enter Name, Branch, and Phone");
-  const id = "manual_" + Date.now();
-  await setDoc(doc(db, "members", id), { name, branch, phone, isVerified: true });
-  document.getElementById('newMName').value = '';
-  document.getElementById('newMBranch').value = '';
-  document.getElementById('newMPhone').value = '';
-  loadAllData(true);
-};
+  async function loadAllData(isAdmin) {
+    const qs = await getDocs(collection(db, "members"));
+    allM = [];
+    const adminList = document.getElementById('adminMembersList');
+    if (isAdmin) adminList.innerHTML = '';
 
-window.toggleBadge = async (id, status) => {
-  await updateDoc(doc(db, "members", id), { isVerified: status });
-  loadAllData(true);
-};
+    qs.forEach(d => {
+      const data = d.data();
+      if (data.isVerified === true) allM.push(data);
+      if (isAdmin) {
+        const card = document.createElement('div');
+        card.className = 'm-card';
+        card.style.borderLeft = `4px solid ${data.isVerified ? '#10b981' : '#f59e0b'}`;
+        card.innerHTML = `<h4>${data.name} ${data.isVerified ? '🏅' : '⏳'}</h4><p style="font-size:0.82rem; color:var(--muted);">📍 ${data.branch} | 📞 ${data.phone}</p>`;
+        const btnRow = document.createElement('div');
+        btnRow.style = "margin-top:0.6rem; display:flex; gap:0.4rem;";
+        
+        const bBtn = document.createElement('button');
+        bBtn.className = data.isVerified ? "btn btn-sm btn-out" : "btn btn-sm";
+        if(data.isVerified) bBtn.style.color = "var(--primary)";
+        bBtn.innerText = data.isVerified ? "Revoke" : "Grant Badge 🏅";
+        bBtn.onclick = async () => { await updateDoc(doc(db, "members", d.id), { isVerified: !data.isVerified }); loadAllData(true); };
+        
+        const dBtn = document.createElement('button');
+        dBtn.className = "btn btn-sm btn-del";
+        dBtn.innerText = "Delete";
+        dBtn.onclick = async () => { if(confirm("Delete?")) { await deleteDoc(doc(db, "members", d.id)); loadAllData(true); } };
+        
+        btnRow.append(bBtn, dBtn);
+        card.append(btnRow);
+        adminList.append(card);
+      }
+    });
+    drawM(allM);
+  }
 
-window.delMember = async (id) => {
-  if (confirm("Delete this member?")) {
-    await deleteDoc(doc(db, "members", id));
+  document.getElementById('addRelBtn').onclick = async () => {
+    const name = document.getElementById('newMName').value.trim();
+    const branch = document.getElementById('newMBranch').value.trim();
+    const phone = document.getElementById('newMPhone').value.trim();
+    if (!name || !branch || !phone) return alert("Enter Name, Branch, and Phone");
+    await setDoc(doc(db, "members", "manual_" + Date.now()), { name, branch, phone, isVerified: true });
+    document.getElementById('newMName').value = '';
+    document.getElementById('newMBranch').value = '';
+    document.getElementById('newMPhone').value = '';
     loadAllData(true);
+  };
+
+  document.getElementById('gLoginBtn').onclick = async () => {
+    try { await signInWithPopup(auth, provider); document.getElementById('authModal').style.display = 'none'; }
+    catch (e) { alert(e.message); }
+  };
+
+  document.getElementById('saveGBtn').onclick = async () => {
+    if (!curUser) return;
+    const name = document.getElementById('gName').value.trim(), branch = document.getElementById('gBranch').value.trim(), phone = document.getElementById('gPhone').value.trim();
+    if (!name || !branch || !phone) return alert("Fill all fields");
+    await setDoc(doc(db, "members", curUser.uid), { name, branch, phone, email: curUser.email, isVerified: false });
+    document.getElementById('profModal').style.display = 'none'; location.reload();
+  };
+
+  document.getElementById('eRegBtn').onclick = async () => {
+    const name = document.getElementById('rName').value.trim(), branch = document.getElementById('rBranch').value.trim(), phone = document.getElementById('rPhone').value.trim(), email = document.getElementById('aEmail').value.trim(), pass = document.getElementById('aPass').value;
+    if (!name || !branch || !phone || !email || pass.length < 6) return alert("Fill all fields properly");
+    try {
+      const c = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "members", c.user.uid), { name, branch, phone, email, isVerified: false });
+      document.getElementById('authModal').style.display = 'none';
+    } catch (e) { alert(e.message); }
+  };
+
+  document.getElementById('eLogBtn').onclick = async () => {
+    try { await signInWithEmailAndPassword(auth, document.getElementById('aEmail').value.trim(), document.getElementById('aPass').value); document.getElementById('authModal').style.display = 'none'; }
+    catch (e) { alert(e.message); }
+  };
+
+  document.getElementById('logoutBtn').onclick = () => signOut(auth);
+
+  function drawM(list) {
+    const g = document.getElementById('mGrid'); g.innerHTML = '';
+    list.forEach(m => {
+      g.innerHTML += `<div class="m-card"><h4>${m.name} 🏅</h4><p style="font-size:0.85rem; color:var(--muted);">📍 ${m.branch}</p><p style="font-weight:700; margin-top:0.3rem;">📞 <a href="tel:${m.phone}" style="color:inherit;">${m.phone}</a></p></div>`;
+    });
   }
-};
 
-window.googleLogin = async () => {
-  try { await signInWithPopup(auth, provider); closeM('authModal'); }
-  catch (e) { alert(e.message); }
-};
-
-window.saveGProf = async () => {
-  if (!curUser) return;
-  const name = document.getElementById('gName').value.trim(), branch = document.getElementById('gBranch').value.trim(), phone = document.getElementById('gPhone').value.trim();
-  if (!name || !branch || !phone) return alert("Fill all fields");
-  await setDoc(doc(db, "members", curUser.uid), { name, branch, phone, email: curUser.email, isVerified: false });
-  closeM('profModal'); location.reload();
-};
-
-window.emailReg = async () => {
-  const name = document.getElementById('rName').value.trim(), branch = document.getElementById('rBranch').value.trim(), phone = document.getElementById('rPhone').value.trim(), email = document.getElementById('aEmail').value.trim(), pass = document.getElementById('aPass').value;
-  if (!name || !branch || !phone || !email || pass.length < 6) return alert("Fill all fields properly");
-  try {
-    const c = await createUserWithEmailAndPassword(auth, email, pass);
-    await setDoc(doc(db, "members", c.user.uid), { name, branch, phone, email, isVerified: false });
-    closeM('authModal');
-  } catch (e) { alert(e.message); }
-};
-
-window.emailLogin = async () => {
-  try { await signInWithEmailAndPassword(auth, document.getElementById('aEmail').value.trim(), document.getElementById('aPass').value); closeM('authModal'); }
-  catch (e) { alert(e.message); }
-};
-
-window.doLogout = () => signOut(auth);
-
-function drawM(list) {
-  const g = document.getElementById('mGrid'); g.innerHTML = '';
-  list.forEach(m => {
-    g.innerHTML += `<div class="m-card"><h4>${m.name} 🏅</h4><p style="font-size:0.85rem; color:var(--muted);">📍 ${m.branch}</p><p style="font-weight:700; margin-top:0.3rem;">📞 <a href="tel:${m.phone}" style="color:inherit;">${m.phone}</a></p></div>`;
-  });
-}
-
-window.filterM = () => {
-  const q = document.getElementById('mSearch').value.toLowerCase();
-  drawM(allM.filter(m => m.name.toLowerCase().includes(q) || m.branch.toLowerCase().includes(q)));
-};
-
-window.openM = (id) => { document.getElementById(id).style.display = 'flex'; };
-window.closeM = (id) => { document.getElementById(id).style.display = 'none'; };
-window.openSrv = (t) => { document.getElementById('srvTitle').innerText = t; openM('srvModal'); };
-window.sendSrv = () => { alert("Request submitted!"); closeM('srvModal'); };
+  document.getElementById('mSearch').onkeyup = () => {
+    const q = document.getElementById('mSearch').value.toLowerCase();
+    drawM(allM.filter(m => m.name.toLowerCase().includes(q) || m.branch.toLowerCase().includes(q)));
+  };
 </script>
 </body>
 </html>
