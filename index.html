@@ -127,11 +127,11 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     <h3 style="margin-bottom:0.8rem;" data-ar="بوابة أفراد العائلة" data-en="Family Member Portal">بوابة أفراد العائلة</h3>
     <button id="gLoginBtn" class="g-btn" data-ar="G المتابعة باستخدام جوجل" data-en="G Continue with Google">G المتابعة باستخدام جوجل</button>
     <hr style="margin-bottom:0.8rem; border:0; border-top:1px solid #e2e8f0;">
-    <div class="fg"><label data-ar="الاسم بالكامل (رباعي)" data-en="Full Name (4 Names)">الاسم بالكامل (رباعي)</label><input type="text" id="rName" placeholder="مثال: أحمد محمد علي دويدار" data-ph-ar="مثال: أحمد محمد علي دويدار" data-ph-en="e.g. Ahmed Mohamed Ali Dewidar"></div>
-    <div class="fg"><label data-ar="الفرع / المحافظة / الدولة" data-en="Branch / Governorate / Country">الفرع / المحافظة / الدولة</label><input type="text" id="rBranch" placeholder="مثال: القليوبية - مصر" data-ph-ar="مثال: القليوبية - مصر" data-ph-en="e.g. Qalyubia - Egypt"></div>
-    <div class="fg"><label data-ar="رقم الهاتف (واتساب)" data-en="Phone Number (WhatsApp)">رقم الهاتف (واتساب)</label><input type="text" id="rPhone" placeholder="مثال: +2010xxxxxxxx" data-ph-ar="مثال: +2010xxxxxxxx" data-ph-en="e.g. +2010xxxxxxxx"></div>
-    <div class="fg"><label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label><input type="email" id="aEmail" placeholder="name@example.com" data-ph-ar="name@example.com" data-ph-en="name@example.com"></div>
-    <div class="fg"><label data-ar="كلمة المرور (6 أحرف فأكثر)" data-en="Password (6+ chars)">كلمة المرور (6 أحرف فأكثر)</label><input type="password" id="aPass" placeholder="••••••" data-ph-ar="••••••" data-ph-en="••••••"></div>
+    <div class="fg"><label data-ar="الاسم بالكامل (رباعي)" data-en="Full Name (4 Names)">الاسم بالكامل (رباعي)</label><input type="text" id="rName" placeholder="مثال: أحمد محمد علي دويدار"></div>
+    <div class="fg"><label data-ar="الفرع / المحافظة / الدولة" data-en="Branch / Governorate / Country">الفرع / المحافظة / الدولة</label><input type="text" id="rBranch" placeholder="مثال: القليوبية - مصر"></div>
+    <div class="fg"><label data-ar="رقم الهاتف (واتساب)" data-en="Phone Number (WhatsApp)">رقم الهاتف (واتساب)</label><input type="text" id="rPhone" placeholder="مثال: +2010xxxxxxxx"></div>
+    <div class="fg"><label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label><input type="email" id="aEmail" placeholder="name@example.com"></div>
+    <div class="fg"><label data-ar="كلمة المرور (6 أحرف فأكثر)" data-en="Password (6+ chars)">كلمة المرور (6 أحرف فأكثر)</label><input type="password" id="aPass" placeholder="••••••"></div>
     <div style="display:flex; gap:0.5rem;">
       <button id="eRegBtn" class="btn" style="flex:1;" data-ar="تسجيل جديد" data-en="Register">تسجيل جديد</button>
       <button id="eLogBtn" class="btn btn-out" style="flex:1; color:var(--primary);" data-ar="دخول" data-en="Login">دخول</button>
@@ -141,44 +141,37 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
 
 <div id="profModal" class="modal">
   <div class="m-content">
-    <h3 style="margin-bottom:0.5rem;" data-ar="إكمال توثيق بيانات العائلة" data-en="Complete Family Verification">إكمال توثيق بيانات العائلة</h3>
-    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;" data-ar="أدخل بياناتك ليتمكن المشرف من منحك شارة التوثيق." data-en="Enter your details so Admin can grant your Verified Badge.">أدخل بياناتك ليتمكن المشرف من منحك شارة التوثيق.</p>
-    <div class="fg"><label data-ar="الاسم بالكامل (رباعي)" data-en="Full Name (4 Names)">الاسم بالكامل (رباعي)</label><input type="text" id="gName"></div>
-    <div class="fg"><label data-ar="الفرع / المدينة / الدولة" data-en="Branch / City / Country">الفرع / المدينة / الدولة</label><input type="text" id="gBranch"></div>
-    <div class="fg"><label data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label><input type="text" id="gPhone"></div>
-    <button id="saveGBtn" class="btn" style="width:100%;" data-ar="إرسال لمراجعة الشارة" data-en="Submit for Badge Review">إرسال لمراجعة الشارة</button>
+    <h3 style="margin-bottom:0.5rem;">إكمال توثيق بيانات العائلة</h3>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">أدخل بياناتك ليتمكن المشرف من منحك شارة التوثيق.</p>
+    <div class="fg"><label>الاسم بالكامل (رباعي)</label><input type="text" id="gName"></div>
+    <div class="fg"><label>الفرع / المدينة / الدولة</label><input type="text" id="gBranch"></div>
+    <div class="fg"><label>رقم الهاتف</label><input type="text" id="gPhone"></div>
+    <button id="saveGBtn" class="btn" style="width:100%;">إرسال لمراجعة الشارة</button>
   </div>
 </div>
 
 <div id="srvModal" class="modal">
   <div class="m-content">
     <button class="close" data-close="srvModal">✕</button>
-    <h3 id="srvTitle" style="margin-bottom:0.8rem;" data-ar="طلب خدمة" data-en="Request Service">طلب خدمة</h3>
-    <div class="fg"><label data-ar="الاسم بالكامل" data-en="Full Name">الاسم بالكامل</label><input type="text" id="sName"></div>
-    <div class="fg"><label data-ar="المدينة والدولة" data-en="City &amp; Country">المدينة والدولة</label><input type="text" id="sLoc"></div>
-    <div class="fg"><label data-ar="التفاصيل" data-en="Details">التفاصيل</label><textarea id="sDet" rows="3"></textarea></div>
-    <button id="sendSrvBtn" class="btn" style="width:100%;" data-ar="إرسال" data-en="Submit">إرسال</button>
+    <h3 id="srvTitle" style="margin-bottom:0.8rem;">طلب خدمة</h3>
+    <div class="fg"><label>الاسم بالكامل</label><input type="text" id="sName"></div>
+    <div class="fg"><label>المدينة والدولة</label><input type="text" id="sLoc"></div>
+    <div class="fg"><label>التفاصيل</label><textarea id="sDet" rows="3"></textarea></div>
+    <button id="sendSrvBtn" class="btn" style="width:100%;">إرسال</button>
   </div>
 </div>
 
 <script>
   window.curLang = 'ar';
-
   document.getElementById('langBtn').onclick = () => {
     window.curLang = window.curLang === 'ar' ? 'en' : 'ar';
     const lang = window.curLang;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.getElementById('langBtn').innerText = lang === 'ar' ? 'English' : 'العربية';
-
-    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
-      el.innerHTML = el.getAttribute('data-' + lang);
-    });
-    document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
-      el.placeholder = el.getAttribute('data-ph-' + lang);
-    });
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => { el.innerHTML = el.getAttribute('data-' + lang); });
+    document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => { el.placeholder = el.getAttribute('data-ph-' + lang); });
   };
-
   document.getElementById('loginBtn').onclick = () => document.getElementById('authModal').style.display = 'flex';
   document.getElementById('guestLoginBtn').onclick = () => document.getElementById('authModal').style.display = 'flex';
   document.querySelectorAll('.close').forEach(b => b.onclick = () => document.getElementById(b.dataset.close).style.display = 'none');
@@ -193,10 +186,9 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
 </script>
 
 <script type="module">
-  const base = "https://gstatic.com";
-  const { initializeApp } = await import(base + "firebase-app.js");
-  const { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(base + "firebase-auth.js");
-  const { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs } = await import(base + "firebase-firestore.js");
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs } from "https://gstatic.com";
 
   const firebaseConfig = {
     apiKey: "AIzaSyC5K0dH6W4xTCqPAc9LFBiqe9cUBndbNUU",
@@ -214,17 +206,77 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
   const provider = new GoogleAuthProvider();
   let curUser = null, allM = [];
 
+  document.getElementById('gLoginBtn').onclick = async () => {
+    try {
+      await signInWithPopup(auth, provider);
+      document.getElementById('authModal').style.display = 'none';
+    } catch (error) {
+      alert("خطأ في الدخول بجوجل: " + error.message);
+    }
+  };
+
+  document.getElementById('eRegBtn').onclick = async () => {
+    const name = document.getElementById('rName').value.trim();
+    const branch = document.getElementById('rBranch').value.trim();
+    const phone = document.getElementById('rPhone').value.trim();
+    const email = document.getElementById('aEmail').value.trim();
+    const pass = document.getElementById('aPass').value;
+    if (!name || !branch || !phone || !email || pass.length < 6) return alert("يرجى ملء جميع البيانات وكلمة مرور 6 أحرف فأكثر.");
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, "members", cred.user.uid), { name, branch, phone, email, isVerified: false });
+      document.getElementById('authModal').style.display = 'none';
+    } catch (error) {
+      alert("خطأ في التسجيل: " + error.message);
+    }
+  };
+
+  document.getElementById('eLogBtn').onclick = async () => {
+    const email = document.getElementById('aEmail').value.trim();
+    const pass = document.getElementById('aPass').value;
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      document.getElementById('authModal').style.display = 'none';
+    } catch (error) {
+      alert("خطأ في الدخول: " + error.message);
+    }
+  };
+
+  document.getElementById('saveGBtn').onclick = async () => {
+    const name = document.getElementById('gName').value.trim();
+    const branch = document.getElementById('gBranch').value.trim();
+    const phone = document.getElementById('gPhone').value.trim();
+    if (!name || !branch || !phone) return alert("يرجى إدخال جميع البيانات.");
+    await setDoc(doc(db, "members", curUser.uid), { name, branch, phone, email: curUser.email, isVerified: false });
+    document.getElementById('profModal').style.display = 'none';
+    location.reload();
+  };
+
+  document.getElementById('logoutBtn').onclick = () => signOut(auth).then(() => location.reload());
+
+  document.getElementById('addRelBtn').onclick = async () => {
+    const name = document.getElementById('newMName').value.trim();
+    const branch = document.getElementById('newMBranch').value.trim();
+    const phone = document.getElementById('newMPhone').value.trim();
+    if (!name || !branch || !phone) return alert("أكمل بيانات القريب.");
+    const id = "manual_" + Date.now();
+    await setDoc(doc(db, "members", id), { name, branch, phone, isVerified: true });
+    alert("تمت الإضافة ومنح الشارة بنجاح!");
+    document.getElementById('newMName').value = '';
+    document.getElementById('newMBranch').value = '';
+    document.getElementById('newMPhone').value = '';
+    loadAllData(true);
+  };
+
   onAuthStateChanged(auth, async (user) => {
     curUser = user;
     const gBox = document.getElementById('guestBox');
     const vBox = document.getElementById('verifiedBox');
     const adminPanel = document.getElementById('adminPanel');
-
     if (user) {
       document.getElementById('loginBtn').style.display = 'none';
       document.getElementById('logoutBtn').style.display = 'inline-block';
       const isAdmin = user.email === ADMIN_EMAIL;
-
       if (isAdmin) {
         adminPanel.style.display = 'block';
         gBox.style.display = 'none';
@@ -232,114 +284,54 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
         loadAllData(true);
         return;
       }
-
       adminPanel.style.display = 'none';
       const snap = await getDoc(doc(db, "members", user.uid));
-      if (!snap.exists()) { document.getElementById('profModal').style.display = 'flex'; return; }
+      if (!snap.exists()) {
+        document.getElementById('gName').value = user.displayName || '';
+        document.getElementById('profModal').style.display = 'flex';
+        return;
+      }
       if (snap.data().isVerified === true) {
-        gBox.style.display = 'none'; vBox.style.display = 'block';
+        gBox.style.display = 'none';
+        vBox.style.display = 'block';
         loadAllData(false);
       } else {
-        vBox.style.display = 'none'; gBox.style.display = 'block';
-        gBox.innerHTML = `<p style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:1rem; border-radius:8px;">⏳ <strong>قيد المراجعة / Pending Review:</strong> مرحباً <strong>${snap.data().name}</strong>. سيقوم المشرف (جمال دويدار) بمراجعة طلبك لمنحك <strong>شارة التوثيق 🏅</strong>.</p>`;
+        vBox.style.display = 'none';
+        gBox.style.display = 'block';
+        gBox.innerHTML = `<p style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:1rem; border-radius:8px;">⏳ <strong>قيد المراجعة:</strong> مرحباً <strong>${snap.data().name}</strong>. سيقوم المشرف بمراجعة طلبك لمنحك <strong>شارة التوثيق 🏅</strong>.</p>`;
       }
     } else {
       document.getElementById('loginBtn').style.display = 'inline-block';
       document.getElementById('logoutBtn').style.display = 'none';
       adminPanel.style.display = 'none';
-      vBox.style.display = 'none'; gBox.style.display = 'block';
+      vBox.style.display = 'none';
+      gBox.style.display = 'block';
     }
   });
 
   async function loadAllData(isAdmin) {
-    const qs = await getDocs(collection(db, "members"));
+    const querySnapshot = await getDocs(collection(db, "members"));
     allM = [];
-    const adminList = document.getElementById('adminMembersList');
-    if (isAdmin) adminList.innerHTML = '';
-
-    qs.forEach(d => {
-      const data = d.data();
-      if (data.isVerified === true) allM.push(data);
-      if (isAdmin) {
-        const card = document.createElement('div');
-        card.className = 'm-card';
-        card.style.borderInlineStart = `4px solid ${data.isVerified ? '#10b981' : '#f59e0b'}`;
-        card.innerHTML = `<h4>${data.name} ${data.isVerified ? '🏅' : '⏳'}</h4><p style="font-size:0.82rem; color:var(--muted);">📍 ${data.branch} | 📞 ${data.phone}</p>`;
-        const btnRow = document.createElement('div');
-        btnRow.style = "margin-top:0.6rem; display:flex; gap:0.4rem;";
-        
-        const bBtn = document.createElement('button');
-        bBtn.className = data.isVerified ? "btn btn-sm btn-out" : "btn btn-sm";
-        if(data.isVerified) bBtn.style.color = "var(--primary)";
-        bBtn.innerText = data.isVerified ? (window.curLang === 'ar' ? "سحب الشارة" : "Revoke") : (window.curLang === 'ar' ? "منح الشارة 🏅" : "Grant Badge 🏅");
-        bBtn.onclick = async () => { await updateDoc(doc(db, "members", d.id), { isVerified: !data.isVerified }); loadAllData(true); };
-        
-        const dBtn = document.createElement('button');
-        dBtn.className = "btn btn-sm btn-del";
-        dBtn.innerText = window.curLang === 'ar' ? "حذف" : "Delete";
-        dBtn.onclick = async () => { if(confirm(window.curLang === 'ar' ? "هل أنت متأكد من الحذف؟" : "Delete?")) { await deleteDoc(doc(db, "members", d.id)); loadAllData(true); } };
-
-        btnRow.append(bBtn, dBtn);
-        card.append(btnRow);
-        adminList.append(card);
-      }
-    });
-    drawM(allM);
+    querySnapshot.forEach((d) => allM.push({ id: d.id, ...d.data() }));
+    renderMembers(allM);
+    if (isAdmin) {
+      const adminList = document.getElementById('adminMembersList');
+      adminList.innerHTML = allM.map(m => `<div class="m-card"><strong>${m.name}</strong> ${m.isVerified ? '🏅' : '⏳'}<br><small>${m.branch} | ${m.phone}</small><br><div style="margin-top:0.5rem; display:flex; gap:0.4rem;">${!m.isVerified ? `<button class="btn btn-sm" onclick="window.approveM('${m.id}')">منح الشارة</button>` : ''}<button class="btn btn-sm btn-del" onclick="window.deleteM('${m.id}')">حذف</button></div></div>`).join('');
+    }
   }
 
-  document.getElementById('addRelBtn').onclick = async () => {
-    const name = document.getElementById('newMName').value.trim();
-    const branch = document.getElementById('newMBranch').value.trim();
-    const phone = document.getElementById('newMPhone').value.trim();
-    if (!name || !branch || !phone) return alert(window.curLang === 'ar' ? "أدخل الاسم والفرع ورقم الهاتف" : "Enter Name, Branch, and Phone");
-    await setDoc(doc(db, "members", "manual_" + Date.now()), { name, branch, phone, isVerified: true });
-    document.getElementById('newMName').value = '';
-    document.getElementById('newMBranch').value = '';
-    document.getElementById('newMPhone').value = '';
-    loadAllData(true);
-  };
-
-  document.getElementById('gLoginBtn').onclick = async () => {
-    try { await signInWithPopup(auth, provider); document.getElementById('authModal').style.display = 'none'; }
-    catch (e) { alert(e.message); }
-  };
-
-  document.getElementById('saveGBtn').onclick = async () => {
-    if (!curUser) return;
-    const name = document.getElementById('gName').value.trim(), branch = document.getElementById('gBranch').value.trim(), phone = document.getElementById('gPhone').value.trim();
-    if (!name || !branch || !phone) return alert(window.curLang === 'ar' ? "يرجى ملء جميع الحقول" : "Fill all fields");
-    await setDoc(doc(db, "members", curUser.uid), { name, branch, phone, email: curUser.email, isVerified: false });
-    document.getElementById('profModal').style.display = 'none'; location.reload();
-  };
-
-  document.getElementById('eRegBtn').onclick = async () => {
-    const name = document.getElementById('rName').value.trim(), branch = document.getElementById('rBranch').value.trim(), phone = document.getElementById('rPhone').value.trim(), email = document.getElementById('aEmail').value.trim(), pass = document.getElementById('aPass').value;
-    if (!name || !branch || !phone || !email || pass.length < 6) return alert(window.curLang === 'ar' ? "يرجى ملء جميع الحقول بشكل صحيح" : "Fill all fields properly");
-    try {
-      const c = await createUserWithEmailAndPassword(auth, email, pass);
-      await setDoc(doc(db, "members", c.user.uid), { name, branch, phone, email, isVerified: false });
-      document.getElementById('authModal').style.display = 'none';
-    } catch (e) { alert(e.message); }
-  };
-
-  document.getElementById('eLogBtn').onclick = async () => {
-    try { await signInWithEmailAndPassword(auth, document.getElementById('aEmail').value.trim(), document.getElementById('aPass').value); document.getElementById('authModal').style.display = 'none'; }
-    catch (e) { alert(e.message); }
-  };
-
-  document.getElementById('logoutBtn').onclick = () => signOut(auth);
-
-  function drawM(list) {
-    const g = document.getElementById('mGrid'); g.innerHTML = '';
-    list.forEach(m => {
-      g.innerHTML += `<div class="m-card"><h4>${m.name} 🏅</h4><p style="font-size:0.85rem; color:var(--muted);">📍 ${m.branch}</p><p style="font-weight:700; margin-top:0.3rem;">📞 <a href="tel:${m.phone}" style="color:inherit;">${m.phone}</a></p></div>`;
-    });
+  function renderMembers(list) {
+    const verifiedOnly = list.filter(m => m.isVerified);
+    document.getElementById('mGrid').innerHTML = verifiedOnly.map(m => `<div class="m-card"><strong>${m.name} 🏅</strong><p style="font-size:0.85rem; color:var(--muted);">${m.branch}</p><p style="font-size:0.9rem; font-weight:bold; margin-top:0.3rem; direction:ltr; text-align:right;">${m.phone}</p></div>`).join('');
   }
 
-  document.getElementById('mSearch').onkeyup = () => {
-    const q = document.getElementById('mSearch').value.toLowerCase();
-    drawM(allM.filter(m => m.name.toLowerCase().includes(q) || m.branch.toLowerCase().includes(q)));
+  document.getElementById('mSearch').oninput = (e) => {
+    const q = e.target.value.toLowerCase();
+    renderMembers(allM.filter(m => m.name.toLowerCase().includes(q) || m.branch.toLowerCase().includes(q)));
   };
+
+  window.approveM = async (id) => { await updateDoc(doc(db, "members", id), { isVerified: true }); loadAllData(true); };
+  window.deleteM = async (id) => { if (confirm("هل أنت متأكد من حذف هذا العضو؟")) { await deleteDoc(doc(db, "members", id)); loadAllData(true); } };
 </script>
 </body>
 </html>
