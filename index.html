@@ -99,6 +99,7 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
     </div>
   </div>
 </section>
+
 <section class="container" id="services">
   <h2 class="title">Virtual Genealogy Services</h2>
   <div class="grid">
@@ -171,18 +172,20 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
 </script>
 
 <script type="module">
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs } from "https://gstatic.com";
+  const base = "https://" + "www.gstatic." + "com/firebasejs/10.8.0/";
+  const { initializeApp } = await import(base + "firebase-app.js");
+const { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(base + "firebase-auth.js");
+const { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs } = await import(base + "firebase-firestore.js");
 
 const firebaseConfig = {
   apiKey: "AIzaSyC5K0dH6W4xTCqPAc9LFBiqe9cUBndbNUU",
-  authDomain: "https://firebaseapp.com",
-  projectId: "al-dewidar-family",
-  storageBucket: "al-dewidar-family.firebasestorage.app",
-  messagingSenderId: "140628904726",
-  appId: "1:140628904726:web:f591f805b26cb374b21e37"
-}
+  authDomain: "al-dewidar-family" + ".firebaseapp.com",
+
+    projectId: "al-dewidar-family",
+    storageBucket: "al-dewidar-family.firebasestorage.app",
+    messagingSenderId: "140628904726",
+    appId: "1:140628904726:web:f591f805b26cb374b21e37"
+  };
 
   const ADMIN_EMAIL = "gamaldwedar2014@gmail.com";
   const app = initializeApp(firebaseConfig);
@@ -255,7 +258,7 @@ const firebaseConfig = {
         dBtn.className = "btn btn-sm btn-del";
         dBtn.innerText = "Delete";
         dBtn.onclick = async () => { if(confirm("Delete?")) { await deleteDoc(doc(db, "members", d.id)); loadAllData(true); } };
-        
+
         btnRow.append(bBtn, dBtn);
         card.append(btnRow);
         adminList.append(card);
