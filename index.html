@@ -1,31 +1,31 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Al-Dewidar Family Genealogy | أنساب آل دويدار في مصر والعالم</title>
+<title>أنساب آل دويدار في مصر والعالم | Al-Dewidar Family Genealogy</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root { --primary: #0b132b; --sec: #1c2541; --gold: #fca311; --bg: #f8f9fa; --text: #1e293b; --muted: #64748b; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 100; padding: 0.9rem 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
 .nav-box { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-.logo { font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; }
+.logo { font-family: 'Cairo', 'Cinzel', serif; font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; }
 .logo span { color: var(--gold); }
-nav { display: flex; gap: 0.8rem; align-items: center; }
+nav { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
 nav a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; }
-.btn { background: var(--gold); color: var(--primary); border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn { background: var(--gold); color: var(--primary); border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: inline-block; font-family: inherit; }
 .btn-out { background: transparent; color: #fff; border: 1.5px solid var(--gold); }
 .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
 .btn-del { background: #ef4444; color: #fff; }
-.g-btn { background: #fff; color: #1f2937; border: 1px solid #cbd5e1; width: 100%; padding: 0.7rem; border-radius: 8px; font-weight: 700; cursor: pointer; margin-bottom: 1rem; }
+.g-btn { background: #fff; color: #1f2937; border: 1px solid #cbd5e1; width: 100%; padding: 0.7rem; border-radius: 8px; font-weight: 700; cursor: pointer; margin-bottom: 1rem; font-family: inherit; }
 .hero { background: linear-gradient(135deg, var(--primary), var(--sec)); color: #fff; text-align: center; padding: 3.8rem 1.2rem; border-bottom: 4px solid var(--gold); }
-.hero h1 { font-family: 'Cinzel', serif; font-size: 1.85rem; margin-bottom: 0.8rem; }
+.hero h1 { font-family: 'Cairo', 'Cinzel', serif; font-size: 1.85rem; margin-bottom: 0.8rem; }
 .hero h1 span { color: var(--gold); }
 .hero p { max-width: 620px; margin: 0 auto 1.6rem; color: #cbd5e1; font-size: 0.95rem; }
 .container { max-width: 1100px; margin: 2.2rem auto; padding: 0 1rem; }
-.title { font-family: 'Cinzel', serif; font-size: 1.45rem; color: var(--primary); margin-bottom: 0.3rem; }
+.title { font-family: 'Cairo', 'Cinzel', serif; font-size: 1.45rem; color: var(--primary); margin-bottom: 0.3rem; }
 .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.4rem; }
 .box { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-top: 4px solid var(--gold); margin-bottom: 2rem; }
 .admin-box { background: #fffbeb; border: 2px solid var(--gold); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
@@ -33,10 +33,10 @@ nav a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
 .card { background: #fff; padding: 1.4rem; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); border-top: 3px solid var(--primary); }
 .m-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 1rem; border-radius: 8px; }
-.search { width: 100%; max-width: 300px; padding: 0.6rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 1rem; }
+.search { width: 100%; max-width: 300px; padding: 0.6rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 1rem; font-family: inherit; }
 .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200; justify-content: center; align-items: center; padding: 1rem; }
 .m-content { background: #fff; padding: 1.5rem; border-radius: 12px; max-width: 460px; width: 100%; max-height: 88vh; overflow-y: auto; position: relative; }
-.close { position: absolute; top: 0.9rem; right: 0.9rem; background: #ef4444; color: #fff; border: none; padding: 0.2rem 0.6rem; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.close { position: absolute; top: 0.9rem; inset-inline-end: 0.9rem; background: #ef4444; color: #fff; border: none; padding: 0.2rem 0.6rem; border-radius: 5px; cursor: pointer; font-weight: bold; }
 .fg { margin-bottom: 0.8rem; }
 .fg label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
 .fg input, .fg textarea { width: 100%; padding: 0.55rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; }
@@ -46,141 +46,161 @@ footer { background: var(--primary); color: #cbd5e1; text-align: center; padding
 <body>
 <header>
   <div class="nav-box">
-    <a href="#" class="logo">Al-Dewidar <span>Genealogy</span></a>
+    <a href="#" class="logo" data-ar="أنساب <span>آل دويدار</span>" data-en="Al-Dewidar <span>Genealogy</span>">أنساب <span>آل دويدار</span></a>
     <nav>
-      <a href="#directory">Directory</a>
-      <a href="#services">Services</a>
-      <button id="loginBtn" class="btn">Login / Get Badge</button>
-      <button id="logoutBtn" class="btn btn-out" style="display:none;">Logout</button>
+      <a href="#directory" data-ar="الدليل" data-en="Directory">الدليل</a>
+      <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+      <button id="loginBtn" class="btn" data-ar="دخول / طلب شارة" data-en="Login / Get Badge">دخول / طلب شارة</button>
+      <button id="logoutBtn" class="btn btn-out" style="display:none;" data-ar="تسجيل خروج" data-en="Logout">تسجيل خروج</button>
+      <button id="langBtn" class="btn btn-out btn-sm">English</button>
     </nav>
   </div>
 </header>
 
 <section class="hero">
-  <h1>Al-Dewidar Family Genealogy <span>in Egypt &amp; The World</span></h1>
-  <p>Preserving the heritage, historical roots, and global branches of the Al-Dewidar family. Connect with verified relatives securely.</p>
-  <a href="#directory" class="btn">🏅 Verified Family Directory</a>
+  <h1 data-ar="أنساب عائلة الدويدار <span>في مصر والعالم</span>" data-en="Al-Dewidar Family Genealogy <span>in Egypt &amp; The World</span>">أنساب عائلة الدويدار <span>في مصر والعالم</span></h1>
+  <p data-ar="نحفظ التراث والجذور التاريخية والفروع العالمية لعائلة الدويدار. تواصل مع أقاربك الموثقين بأمان." data-en="Preserving the heritage, historical roots, and global branches of the Al-Dewidar family. Connect with verified relatives securely.">نحفظ التراث والجذور التاريخية والفروع العالمية لعائلة الدويدار. تواصل مع أقاربك الموثقين بأمان.</p>
+  <a href="#directory" class="btn" data-ar="🏅 دليل العائلة الموثق" data-en="🏅 Verified Family Directory">🏅 دليل العائلة الموثق</a>
 </section>
 
 <section class="container" id="adminPanel" style="display:none;">
   <div class="admin-box">
-    <span class="pill">👑 Admin Control Panel • Gamal Dewidar</span>
-    <h2 class="title">Manage Badges &amp; Add Relatives</h2>
-    <p class="sub">Add new family phone numbers directly or approve badge requests below.</p>
+    <span class="pill" data-ar="👑 لوحة تحكم المشرف • جمال دويدار" data-en="👑 Admin Control Panel • Gamal Dewidar">👑 لوحة تحكم المشرف • جمال دويدار</span>
+    <h2 class="title" data-ar="إدارة الشارات وإضافة الأقارب" data-en="Manage Badges &amp; Add Relatives">إدارة الشارات وإضافة الأقارب</h2>
+    <p class="sub" data-ar="أضف أرقام هواتف جديدة للعائلة مباشرة أو وافق على طلبات الشارة أدناه." data-en="Add new family phone numbers directly or approve badge requests below.">أضف أرقام هواتف جديدة للعائلة مباشرة أو وافق على طلبات الشارة أدناه.</p>
     <div style="background:#fff; padding:1rem; border-radius:8px; margin-bottom:1.5rem; border:1px solid #e2e8f0;">
-      <h4 style="margin-bottom:0.7rem;">➕ Add New Relative Directly</h4>
+      <h4 style="margin-bottom:0.7rem;" data-ar="➕ إضافة قريب جديد مباشرة" data-en="➕ Add New Relative Directly">➕ إضافة قريب جديد مباشرة</h4>
       <div class="grid" style="gap:0.6rem;">
-        <input type="text" id="newMName" placeholder="Full Name" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
-        <input type="text" id="newMBranch" placeholder="Branch / City" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
-        <input type="text" id="newMPhone" placeholder="Phone (+20...)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px;">
+        <input type="text" id="newMName" placeholder="الاسم بالكامل" data-ph-ar="الاسم بالكامل" data-ph-en="Full Name" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;">
+        <input type="text" id="newMBranch" placeholder="الفرع / المدينة" data-ph-ar="الفرع / المدينة" data-ph-en="Branch / City" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;">
+        <input type="text" id="newMPhone" placeholder="رقم الهاتف (+20...)" data-ph-ar="رقم الهاتف (+20...)" data-ph-en="Phone (+20...)" style="padding:0.5rem; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit;">
       </div>
-      <button id="addRelBtn" class="btn" style="margin-top:0.8rem;">Save &amp; Grant Badge 🏅</button>
+      <button id="addRelBtn" class="btn" style="margin-top:0.8rem;" data-ar="حفظ ومنح الشارة 🏅" data-en="Save &amp; Grant Badge 🏅">حفظ ومنح الشارة 🏅</button>
     </div>
-    <h4 style="margin-bottom:0.7rem;">📋 All Registered Members &amp; Badge Requests</h4>
+    <h4 style="margin-bottom:0.7rem;" data-ar="📋 جميع الأعضاء المسجلين وطلبات الشارة" data-en="📋 All Registered Members &amp; Badge Requests">📋 جميع الأعضاء المسجلين وطلبات الشارة</h4>
     <div class="grid" id="adminMembersList"></div>
   </div>
 </section>
 
 <section class="container" id="directory">
   <div class="box">
-    <span class="pill">🔒 Privacy Protected • Verified Badge Required</span>
-    <h2 class="title">Al-Dewidar Verified Contact Directory</h2>
-    <p class="sub">Phone numbers are hidden from the public and visible only to members holding a Verified Family Badge.</p>
+    <span class="pill" data-ar="🔒 الخصوصية محمية • تتطلب شارة التوثيق" data-en="🔒 Privacy Protected • Verified Badge Required">🔒 الخصوصية محمية • تتطلب شارة التوثيق</span>
+    <h2 class="title" data-ar="دليل تواصل عائلة الدويدار الموثق" data-en="Al-Dewidar Verified Contact Directory">دليل تواصل عائلة الدويدار الموثق</h2>
+    <p class="sub" data-ar="أرقام الهواتف مخفية عن العامة وتظهر فقط للأعضاء الحاملين لشارة العائلة الموثقة." data-en="Phone numbers are hidden from the public and visible only to members holding a Verified Family Badge.">أرقام الهواتف مخفية عن العامة وتظهر فقط للأعضاء الحاملين لشارة العائلة الموثقة.</p>
     <div id="guestBox">
-      <p style="background:#f1f5f9; padding:0.9rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem;">
-        <strong>Status:</strong> Guest Mode. Sign in with Google or Email to request your free <strong>Verified Family Badge 🏅</strong>.
+      <p style="background:#f1f5f9; padding:0.9rem; border-radius:8px; margin-bottom:1rem; font-size:0.9rem;" data-ar="<strong>الحالة:</strong> وضع الزائر. سجل الدخول بحساب جوجل أو البريد الإلكتروني لطلب <strong>شارة العائلة الموثقة 🏅</strong> مجاناً." data-en="<strong>Status:</strong> Guest Mode. Sign in with Google or Email to request your free <strong>Verified Family Badge 🏅</strong>.">
+        <strong>الحالة:</strong> وضع الزائر. سجل الدخول بحساب جوجل أو البريد الإلكتروني لطلب <strong>شارة العائلة الموثقة 🏅</strong> مجاناً.
       </p>
-      <button id="guestLoginBtn" class="btn">Request Free Family Badge / Login</button>
+      <button id="guestLoginBtn" class="btn" data-ar="طلب شارة العائلة المجانية / تسجيل الدخول" data-en="Request Free Family Badge / Login">طلب شارة العائلة المجانية / تسجيل الدخول</button>
     </div>
     <div id="verifiedBox" style="display:none;">
-      <p style="color:#10b981; font-weight:700; margin-bottom:0.8rem;">🏅 Verified Badge Active — Full Access Granted</p>
-      <input type="text" id="mSearch" class="search" placeholder="Search by name or city...">
+      <p style="color:#10b981; font-weight:700; margin-bottom:0.8rem;" data-ar="🏅 شارة التوثيق مفعّلة — تم منحك صلاحية الوصول الكاملة" data-en="🏅 Verified Badge Active — Full Access Granted">🏅 شارة التوثيق مفعّلة — تم منحك صلاحية الوصول الكاملة</p>
+      <input type="text" id="mSearch" class="search" placeholder="ابحث بالاسم أو المدينة..." data-ph-ar="ابحث بالاسم أو المدينة..." data-ph-en="Search by name or city...">
       <div class="grid" id="mGrid"></div>
     </div>
   </div>
 </section>
 
 <section class="container" id="services">
-  <h2 class="title">Virtual Genealogy Services</h2>
+  <h2 class="title" data-ar="خدمات الأنساب الإلكترونية" data-en="Virtual Genealogy Services">خدمات الأنساب الإلكترونية</h2>
   <div class="grid">
     <div class="card">
-      <h3>1. Virtual Lineage Lookup</h3>
-      <p style="color:var(--muted); font-size:0.88rem; margin:0.5rem 0 1rem;">Connect your grandfather's lineage to the main Al-Dewidar family tree.</p>
-      <button class="btn srv-btn" data-srv="Virtual Lineage Lookup" style="width:100%;">Request Search</button>
+      <h3 data-ar="1. البحث الافتراضي في النسب" data-en="1. Virtual Lineage Lookup">1. البحث الافتراضي في النسب</h3>
+      <p style="color:var(--muted); font-size:0.88rem; margin:0.5rem 0 1rem;" data-ar="اربط تسلسل أجدادك بشجرة عائلة الدويدار الرئيسية." data-en="Connect your grandfather's lineage to the main Al-Dewidar family tree.">اربط تسلسل أجدادك بشجرة عائلة الدويدار الرئيسية.</p>
+      <button class="btn srv-btn" data-srv-ar="البحث الافتراضي في النسب" data-srv-en="Virtual Lineage Lookup" data-ar="طلب بحث" data-en="Request Search" style="width:100%;">طلب بحث</button>
     </div>
     <div class="card">
-      <h3>2. Family Tree Registration</h3>
-      <p style="color:var(--muted); font-size:0.88rem; margin:0.5rem 0 1rem;">Submit your branch details to be added to the global digital archive.</p>
-      <button class="btn srv-btn" data-srv="Family Tree Registration" style="width:100%;">Register Branch</button>
+      <h3 data-ar="2. التسجيل في شجرة العائلة" data-en="2. Family Tree Registration">2. التسجيل في شجرة العائلة</h3>
+      <p style="color:var(--muted); font-size:0.88rem; margin:0.5rem 0 1rem;" data-ar="أرسل تفاصيل فرعك لإضافته إلى الأرشيف الرقمي العالمي للعائلة." data-en="Submit your branch details to be added to the global digital archive.">أرسل تفاصيل فرعك لإضافته إلى الأرشيف الرقمي العالمي للعائلة.</p>
+      <button class="btn srv-btn" data-srv-ar="التسجيل في شجرة العائلة" data-srv-en="Family Tree Registration" data-ar="تسجيل الفرع" data-en="Register Branch" style="width:100%;">تسجيل الفرع</button>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>© 2027 <span style="color:var(--gold);">Al-Dewidar Family Genealogy in Egypt &amp; The World</span> | Managed by <strong>Gamal Dewidar</strong></p>
+  <p data-ar="© 2027 <span style='color:var(--gold);'>أنساب عائلة الدويدار في مصر والعالم</span> | بإدارة <strong>جمال دويدار</strong>" data-en="© 2027 <span style='color:var(--gold);'>Al-Dewidar Family Genealogy in Egypt &amp; The World</span> | Managed by <strong>Gamal Dewidar</strong>">© 2027 <span style="color:var(--gold);">أنساب عائلة الدويدار في مصر والعالم</span> | بإدارة <strong>جمال دويدار</strong></p>
 </footer>
 
 <div id="authModal" class="modal">
   <div class="m-content">
     <button class="close" data-close="authModal">✕</button>
-    <h3 style="margin-bottom:0.8rem;">Family Member Portal</h3>
-    <button id="gLoginBtn" class="g-btn">G Continue with Google</button>
+    <h3 style="margin-bottom:0.8rem;" data-ar="بوابة أفراد العائلة" data-en="Family Member Portal">بوابة أفراد العائلة</h3>
+    <button id="gLoginBtn" class="g-btn" data-ar="G المتابعة باستخدام جوجل" data-en="G Continue with Google">G المتابعة باستخدام جوجل</button>
     <hr style="margin-bottom:0.8rem; border:0; border-top:1px solid #e2e8f0;">
-    <div class="fg"><label>Full Name (4 Names)</label><input type="text" id="rName" placeholder="e.g. Ahmed Mohamed Ali Dewidar"></div>
-    <div class="fg"><label>Branch / Governorate / Country</label><input type="text" id="rBranch" placeholder="e.g. Qalyubia - Egypt"></div>
-    <div class="fg"><label>Phone Number (WhatsApp)</label><input type="text" id="rPhone" placeholder="e.g. +2010xxxxxxxx"></div>
-    <div class="fg"><label>Email</label><input type="email" id="aEmail" placeholder="name@example.com"></div>
-    <div class="fg"><label>Password (6+ chars)</label><input type="password" id="aPass" placeholder="••••••"></div>
+    <div class="fg"><label data-ar="الاسم بالكامل (رباعي)" data-en="Full Name (4 Names)">الاسم بالكامل (رباعي)</label><input type="text" id="rName" placeholder="مثال: أحمد محمد علي دويدار" data-ph-ar="مثال: أحمد محمد علي دويدار" data-ph-en="e.g. Ahmed Mohamed Ali Dewidar"></div>
+    <div class="fg"><label data-ar="الفرع / المحافظة / الدولة" data-en="Branch / Governorate / Country">الفرع / المحافظة / الدولة</label><input type="text" id="rBranch" placeholder="مثال: القليوبية - مصر" data-ph-ar="مثال: القليوبية - مصر" data-ph-en="e.g. Qalyubia - Egypt"></div>
+    <div class="fg"><label data-ar="رقم الهاتف (واتساب)" data-en="Phone Number (WhatsApp)">رقم الهاتف (واتساب)</label><input type="text" id="rPhone" placeholder="مثال: +2010xxxxxxxx" data-ph-ar="مثال: +2010xxxxxxxx" data-ph-en="e.g. +2010xxxxxxxx"></div>
+    <div class="fg"><label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label><input type="email" id="aEmail" placeholder="name@example.com" data-ph-ar="name@example.com" data-ph-en="name@example.com"></div>
+    <div class="fg"><label data-ar="كلمة المرور (6 أحرف فأكثر)" data-en="Password (6+ chars)">كلمة المرور (6 أحرف فأكثر)</label><input type="password" id="aPass" placeholder="••••••" data-ph-ar="••••••" data-ph-en="••••••"></div>
     <div style="display:flex; gap:0.5rem;">
-      <button id="eRegBtn" class="btn" style="flex:1;">Register</button>
-      <button id="eLogBtn" class="btn btn-out" style="flex:1; color:var(--primary);">Login</button>
+      <button id="eRegBtn" class="btn" style="flex:1;" data-ar="تسجيل جديد" data-en="Register">تسجيل جديد</button>
+      <button id="eLogBtn" class="btn btn-out" style="flex:1; color:var(--primary);" data-ar="دخول" data-en="Login">دخول</button>
     </div>
   </div>
 </div>
 
 <div id="profModal" class="modal">
   <div class="m-content">
-    <h3 style="margin-bottom:0.5rem;">Complete Family Verification</h3>
-    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">Enter your details so Admin can grant your Verified Badge.</p>
-    <div class="fg"><label>Full Name (4 Names)</label><input type="text" id="gName"></div>
-    <div class="fg"><label>Branch / City / Country</label><input type="text" id="gBranch"></div>
-    <div class="fg"><label>Phone Number</label><input type="text" id="gPhone"></div>
-    <button id="saveGBtn" class="btn" style="width:100%;">Submit for Badge Review</button>
+    <h3 style="margin-bottom:0.5rem;" data-ar="إكمال توثيق بيانات العائلة" data-en="Complete Family Verification">إكمال توثيق بيانات العائلة</h3>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;" data-ar="أدخل بياناتك ليتمكن المشرف من منحك شارة التوثيق." data-en="Enter your details so Admin can grant your Verified Badge.">أدخل بياناتك ليتمكن المشرف من منحك شارة التوثيق.</p>
+    <div class="fg"><label data-ar="الاسم بالكامل (رباعي)" data-en="Full Name (4 Names)">الاسم بالكامل (رباعي)</label><input type="text" id="gName"></div>
+    <div class="fg"><label data-ar="الفرع / المدينة / الدولة" data-en="Branch / City / Country">الفرع / المدينة / الدولة</label><input type="text" id="gBranch"></div>
+    <div class="fg"><label data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label><input type="text" id="gPhone"></div>
+    <button id="saveGBtn" class="btn" style="width:100%;" data-ar="إرسال لمراجعة الشارة" data-en="Submit for Badge Review">إرسال لمراجعة الشارة</button>
   </div>
 </div>
 
 <div id="srvModal" class="modal">
   <div class="m-content">
     <button class="close" data-close="srvModal">✕</button>
-    <h3 id="srvTitle" style="margin-bottom:0.8rem;">Request Service</h3>
-    <div class="fg"><label>Full Name</label><input type="text" id="sName"></div>
-    <div class="fg"><label>City &amp; Country</label><input type="text" id="sLoc"></div>
-    <div class="fg"><label>Details</label><textarea id="sDet" rows="3"></textarea></div>
-    <button id="sendSrvBtn" class="btn" style="width:100%;">Submit</button>
+    <h3 id="srvTitle" style="margin-bottom:0.8rem;" data-ar="طلب خدمة" data-en="Request Service">طلب خدمة</h3>
+    <div class="fg"><label data-ar="الاسم بالكامل" data-en="Full Name">الاسم بالكامل</label><input type="text" id="sName"></div>
+    <div class="fg"><label data-ar="المدينة والدولة" data-en="City &amp; Country">المدينة والدولة</label><input type="text" id="sLoc"></div>
+    <div class="fg"><label data-ar="التفاصيل" data-en="Details">التفاصيل</label><textarea id="sDet" rows="3"></textarea></div>
+    <button id="sendSrvBtn" class="btn" style="width:100%;" data-ar="إرسال" data-en="Submit">إرسال</button>
   </div>
 </div>
 
 <script>
+  window.curLang = 'ar';
+
+  document.getElementById('langBtn').onclick = () => {
+    window.curLang = window.curLang === 'ar' ? 'en' : 'ar';
+    const lang = window.curLang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').innerText = lang === 'ar' ? 'English' : 'العربية';
+
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
+      el.placeholder = el.getAttribute('data-ph-' + lang);
+    });
+  };
+
   document.getElementById('loginBtn').onclick = () => document.getElementById('authModal').style.display = 'flex';
   document.getElementById('guestLoginBtn').onclick = () => document.getElementById('authModal').style.display = 'flex';
   document.querySelectorAll('.close').forEach(b => b.onclick = () => document.getElementById(b.dataset.close).style.display = 'none');
   document.querySelectorAll('.srv-btn').forEach(b => b.onclick = () => {
-    document.getElementById('srvTitle').innerText = b.dataset.srv;
+    document.getElementById('srvTitle').innerText = b.getAttribute('data-srv-' + window.curLang);
     document.getElementById('srvModal').style.display = 'flex';
   });
-  document.getElementById('sendSrvBtn').onclick = () => { alert("Request submitted!"); document.getElementById('srvModal').style.display = 'none'; };
+  document.getElementById('sendSrvBtn').onclick = () => {
+    alert(window.curLang === 'ar' ? "تم إرسال الطلب بنجاح!" : "Request submitted!");
+    document.getElementById('srvModal').style.display = 'none';
+  };
 </script>
 
 <script type="module">
-  const base = "https://" + "www.gstatic." + "com/firebasejs/10.8.0/";
+  const base = "https://gstatic.com";
   const { initializeApp } = await import(base + "firebase-app.js");
-const { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(base + "firebase-auth.js");
-const { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs } = await import(base + "firebase-firestore.js");
+  const { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } = await import(base + "firebase-auth.js");
+  const { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, getDocs } = await import(base + "firebase-firestore.js");
 
-const firebaseConfig = {
-  apiKey: "AIzaSyC5K0dH6W4xTCqPAc9LFBiqe9cUBndbNUU",
-  authDomain: "al-dewidar-family" + ".firebaseapp.com",
-
+  const firebaseConfig = {
+    apiKey: "AIzaSyC5K0dH6W4xTCqPAc9LFBiqe9cUBndbNUU",
+    authDomain: "https://firebaseapp.com",
     projectId: "al-dewidar-family",
     storageBucket: "al-dewidar-family.firebasestorage.app",
     messagingSenderId: "140628904726",
@@ -221,7 +241,7 @@ const firebaseConfig = {
         loadAllData(false);
       } else {
         vBox.style.display = 'none'; gBox.style.display = 'block';
-        gBox.innerHTML = `<p style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:1rem; border-radius:8px;">⏳ <strong>Pending Review:</strong> Welcome <strong>${snap.data().name}</strong>. Admin (Gamal Dewidar) will review your request to grant your <strong>Verified Badge 🏅</strong>.</p>`;
+        gBox.innerHTML = `<p style="background:#fffbeb; border:1px solid #fcd34d; color:#92400e; padding:1rem; border-radius:8px;">⏳ <strong>قيد المراجعة / Pending Review:</strong> مرحباً <strong>${snap.data().name}</strong>. سيقوم المشرف (جمال دويدار) بمراجعة طلبك لمنحك <strong>شارة التوثيق 🏅</strong>.</p>`;
       }
     } else {
       document.getElementById('loginBtn').style.display = 'inline-block';
@@ -243,7 +263,7 @@ const firebaseConfig = {
       if (isAdmin) {
         const card = document.createElement('div');
         card.className = 'm-card';
-        card.style.borderLeft = `4px solid ${data.isVerified ? '#10b981' : '#f59e0b'}`;
+        card.style.borderInlineStart = `4px solid ${data.isVerified ? '#10b981' : '#f59e0b'}`;
         card.innerHTML = `<h4>${data.name} ${data.isVerified ? '🏅' : '⏳'}</h4><p style="font-size:0.82rem; color:var(--muted);">📍 ${data.branch} | 📞 ${data.phone}</p>`;
         const btnRow = document.createElement('div');
         btnRow.style = "margin-top:0.6rem; display:flex; gap:0.4rem;";
@@ -251,13 +271,13 @@ const firebaseConfig = {
         const bBtn = document.createElement('button');
         bBtn.className = data.isVerified ? "btn btn-sm btn-out" : "btn btn-sm";
         if(data.isVerified) bBtn.style.color = "var(--primary)";
-        bBtn.innerText = data.isVerified ? "Revoke" : "Grant Badge 🏅";
+        bBtn.innerText = data.isVerified ? (window.curLang === 'ar' ? "سحب الشارة" : "Revoke") : (window.curLang === 'ar' ? "منح الشارة 🏅" : "Grant Badge 🏅");
         bBtn.onclick = async () => { await updateDoc(doc(db, "members", d.id), { isVerified: !data.isVerified }); loadAllData(true); };
         
         const dBtn = document.createElement('button');
         dBtn.className = "btn btn-sm btn-del";
-        dBtn.innerText = "Delete";
-        dBtn.onclick = async () => { if(confirm("Delete?")) { await deleteDoc(doc(db, "members", d.id)); loadAllData(true); } };
+        dBtn.innerText = window.curLang === 'ar' ? "حذف" : "Delete";
+        dBtn.onclick = async () => { if(confirm(window.curLang === 'ar' ? "هل أنت متأكد من الحذف؟" : "Delete?")) { await deleteDoc(doc(db, "members", d.id)); loadAllData(true); } };
 
         btnRow.append(bBtn, dBtn);
         card.append(btnRow);
@@ -271,7 +291,7 @@ const firebaseConfig = {
     const name = document.getElementById('newMName').value.trim();
     const branch = document.getElementById('newMBranch').value.trim();
     const phone = document.getElementById('newMPhone').value.trim();
-    if (!name || !branch || !phone) return alert("Enter Name, Branch, and Phone");
+    if (!name || !branch || !phone) return alert(window.curLang === 'ar' ? "أدخل الاسم والفرع ورقم الهاتف" : "Enter Name, Branch, and Phone");
     await setDoc(doc(db, "members", "manual_" + Date.now()), { name, branch, phone, isVerified: true });
     document.getElementById('newMName').value = '';
     document.getElementById('newMBranch').value = '';
@@ -287,14 +307,14 @@ const firebaseConfig = {
   document.getElementById('saveGBtn').onclick = async () => {
     if (!curUser) return;
     const name = document.getElementById('gName').value.trim(), branch = document.getElementById('gBranch').value.trim(), phone = document.getElementById('gPhone').value.trim();
-    if (!name || !branch || !phone) return alert("Fill all fields");
+    if (!name || !branch || !phone) return alert(window.curLang === 'ar' ? "يرجى ملء جميع الحقول" : "Fill all fields");
     await setDoc(doc(db, "members", curUser.uid), { name, branch, phone, email: curUser.email, isVerified: false });
     document.getElementById('profModal').style.display = 'none'; location.reload();
   };
 
   document.getElementById('eRegBtn').onclick = async () => {
     const name = document.getElementById('rName').value.trim(), branch = document.getElementById('rBranch').value.trim(), phone = document.getElementById('rPhone').value.trim(), email = document.getElementById('aEmail').value.trim(), pass = document.getElementById('aPass').value;
-    if (!name || !branch || !phone || !email || pass.length < 6) return alert("Fill all fields properly");
+    if (!name || !branch || !phone || !email || pass.length < 6) return alert(window.curLang === 'ar' ? "يرجى ملء جميع الحقول بشكل صحيح" : "Fill all fields properly");
     try {
       const c = await createUserWithEmailAndPassword(auth, email, pass);
       await setDoc(doc(db, "members", c.user.uid), { name, branch, phone, email, isVerified: false });
